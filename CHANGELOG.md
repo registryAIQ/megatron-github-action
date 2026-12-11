@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0
+
+- Calls Megatron's API at its own address, `https://megatronapi.registryaiq.com`, instead of through the web app. Workflows that set `server: https://megatron.registryaiq.com` keep working.
+- Runs riq-scan 1.1.0.
+
 ## v1.0.0
 
 First release.

@@ -14,9 +14,11 @@ inputs:
     required: false
     default: ""
   server:
-    description: Megatron's address.
+    description: >-
+      Megatron's API address. The web app's address (https://megatron.registryaiq.com, the default
+      before v1.1.0) still works.
     required: false
-    default: https://megatron.registryaiq.com
+    default: https://megatronapi.registryaiq.com
   project:
     description: Megatron project to scan into. Created if it doesn't exist. Default is the repository name.
     required: false
@@ -77,7 +79,7 @@ inputs:
   scanner-version:
     description: riq-scan version to run. Only versions with a checksum file in this action can be used.
     required: false
-    default: 1.0.0
+    default: 1.1.0
   download-url:
     description: >-
       Where riq-scan is downloaded from. Only change it for a mirror on runners without internet

@@ -63,7 +63,7 @@ That's all. The project is named after the repository and the SBOM after `owner/
 | `sbom-file` | | Also write the CycloneDX 1.6 SBOM to this file, for example to keep it as a build artifact. |
 | `ignore-file` | `.registryaiq-ignore` | A file, relative to `path`, of advisory IDs to ignore: one per line, then a reason. |
 | `wait` | `10m` | How long to wait for Megatron's scan. |
-| `server` | `https://megatron.registryaiq.com` | Megatron's address. It must use HTTPS. |
+| `server` | `https://megatronapi.registryaiq.com` | Megatron's API address. It must use HTTPS. The web app's address, `https://megatron.registryaiq.com` (the default before v1.1.0), still works. |
 | `scanner-version` | see `action.yml` | The `riq-scan` version to run. Only versions with a checksum file in this action can be used. |
 | `download-url` | GitHub releases of this action | Change this only for a mirror on runners without internet access. Downloads are still checked against this action's checksums. |
 
