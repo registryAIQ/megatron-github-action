@@ -3,8 +3,15 @@
 ## 1. Build riq-scan
 
 riq-scan lives in the Megatron backend repository.
-1. Tag a commit there as `riq-scan-v1.0.0`. The `riq-scan-release` CI job builds the six binaries and `SHA256SUMS` into `out/riq-scan/`. Download that folder from the job's artifacts.
-2. Or build them yourself with `scripts/build-riq-scan.sh 1.0.0`.
+1. Tag a commit there as `riq-scan-v1.0.0`. The `riq-scan-release` CI job builds the six binaries and keeps only `SHA256SUMS` as its artifact: the binaries (about 450 MB) are too big to upload through Cloudflare. Download `SHA256SUMS` from the job.
+2. Build the binaries from a clean checkout of the tagged commit, in the image the job used (its digest is in the job log, `Using docker image sha256:…`):
+
+   ```sh
+   docker run --rm -v "$PWD:/src" -w /src golang@sha256:<digest> \
+     sh -c 'apk add --no-cache coreutils && sh scripts/build-riq-scan.sh 1.0.0 out/riq-scan'
+   ```
+
+   The build is reproducible, so `out/riq-scan/SHA256SUMS` must be identical to the job's. If it isn't, stop.
 
 ## 2. Publish the binaries here
 
